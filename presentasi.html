@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelatihan Kader Dukungan Psikososial (PFA) & Trauma Healing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 40px;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        /* Slide 1 - Cover */
+        .slide-cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .cover-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out, glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        .cover-content .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cover-icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite, rotate 10s linear infinite;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 6s ease-in infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            to { text-shadow: 0 0 40px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.6); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Slide 2 - Tujuan */
+        .slide-goals {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .slide-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .goal-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out both;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .goal-card:nth-child(1) { animation-delay: 0.2s; }
+        .goal-card:nth-child(2) { animation-delay: 0.4s; }
+        .goal-card:nth-child(3) { animation-delay: 0.6s; }
+        .goal-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .goal-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .goal-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Slide 3 - Modul 1 */
+        .slide-module1 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #1e293b;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .vulnerable-groups {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: slideInRight 0.8s ease-out 0.3s both;
+        }
+
+        .group-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeInRight 0.5s ease-out both;
+            transition: transform 0.3s;
+        }
+
+        .group-item:nth-child(1) { animation-delay: 0.5s; }
+        .group-item:nth-child(2) { animation-delay: 0.7s; }
+        .group-item:nth-child(3) { animation-delay: 0.9s; }
+        .group-item:nth-child(4) { animation-delay: 1.1s; }
+
+        .group-item:hover {
+            transform: translateX(10px);
+        }
+
+        .group-icon {
+            font-size: 2rem;
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Slide 4 - PFA (Look Listen Link) */
+        .slide-pfa {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #1e293b;
+        }
+
+        .pfa-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .pfa-step {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            animation: popIn 0.6s ease-out both;
+        }
+
+        .pfa-step:nth-child(1) { animation-delay: 0.2s; }
+        .pfa-step:nth-child(2) { animation-delay: 0.5s; }
+        .pfa-step:nth-child(3) { animation-delay: 0.8s; }
+
+        .pfa-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: expandWidth 1s ease-out 1s both;
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+            animation: countUp 1s ease-out;
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes expandWidth {
+            to { transform: scaleX(1); }
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide 5 - Do's and Don'ts */
+        .slide-dosdonts {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #1e293b;
+        }
+
+        .dos-donts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .dos-box, .donts-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .dos-box {
+            border-left: 5px solid var(--success);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .donts-box {
+            border-left: 5px solid var(--danger);
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .check-item, .cross-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 10px;
+            animation: fadeInUp 0.5s ease-out both;
+        }
+
+        .check-item { animation-delay: calc(var(--i) * 0.2s); }
+        .cross-item { animation-delay: calc(var(--i) * 0.2s); }
+
+        .check-icon {
+            color: var(--success);
+            font-size: 1.5rem;
+            animation: checkBounce 1s ease-in-out infinite;
+        }
+
+        .cross-icon {
+            color: var(--danger);
+            font-size: 1.5rem;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes checkBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Slide 6 - Trauma Signs */
+        .slide-trauma {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #1e293b;
+        }
+
+        .trauma-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .trauma-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            animation: flipIn 0.8s ease-out both;
+        }
+
+        .trauma-card:nth-child(1) { animation-delay: 0.1s; }
+        .trauma-card:nth-child(2) { animation-delay: 0.2s; }
+        .trauma-card:nth-child(3) { animation-delay: 0.3s; }
+        .trauma-card:nth-child(4) { animation-delay: 0.4s; }
+        .trauma-card:nth-child(5) { animation-delay: 0.5s; }
+        .trauma-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .trauma-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--warning);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .trauma-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .trauma-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: tremble 3s ease-in-out infinite;
+        }
+
+        @keyframes flipIn {
+            from { transform: perspective(400px) rotateY(90deg); opacity: 0; }
+            to { transform: perspective(400px) rotateY(0); opacity: 1; }
+        }
+
+        @keyframes tremble {
+            0%, 100% { transform: translateX(0); }
+            10% { transform: translateX(-2px) rotate(-1deg); }
+            20% { transform: translateX(2px) rotate(1deg); }
+            30% { transform: translateX(0); }
+        }
+
+        /* Slide 7 - Trauma pada Anak */
+        .slide-children {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #1e293b;
+        }
+
+        .children-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .child-illustration {
+            font-size: 10rem;
+            animation: gentleBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .symptoms-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .symptom-item {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            animation: slideInRight 0.6s ease-out both;
+            transition: all 0.3s;
+        }
+
+        .symptom-item:nth-child(1) { animation-delay: 0.2s; }
+        .symptom-item:nth-child(2) { animation-delay: 0.4s; }
+        .symptom-item:nth-child(3) { animation-delay: 0.6s; }
+        .symptom-item:nth-child(4) { animation-delay: 0.8s; }
+
+        .symptom-item:hover {
+            transform: scale(1.05) translateX(10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .symptom-icon {
+            font-size: 2.5rem;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Slide 8 - Trauma Healing */
+        .slide-healing {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            color: #1e293b;
+        }
+
+        .healing-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .healing-section {
+            background: rgba(255,255,255,0.9);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .healing-section.adults {
+            animation-delay: 0.2s;
+            border-top: 5px solid var(--primary);
+        }
+
+        .healing-section.children {
+            animation-delay: 0.5s;
+            border-top: 5px solid var(--secondary);
+        }
+
+        .healing-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .healing-list {
+            list-style: none;
+        }
+
+        .healing-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(0,0,0,0.03);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeInLeft 0.5s ease-out both;
+            transition: all 0.3s;
+        }
+
+        .healing-list li:nth-child(1) { animation-delay: 0.3s; }
+        .healing-list li:nth-child(2) { animation-delay: 0.5s; }
+        .healing-list li:nth-child(3) { animation-delay: 0.7s; }
+        .healing-list li:nth-child(4) { animation-delay: 0.9s; }
+
+        .healing-list li:hover {
+            background: rgba(0,0,0,0.06);
+            transform: translateX(10px);
+        }
+
+        .healing-icon {
+            font-size: 1.5rem;
+            animation: iconPulse 2s infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes fadeInLeft {
+            from { transform: translateX(-30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Slide 9 - Aktivitas */
+        .slide-activities {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            color: #1e293b;
+        }
+
+        .activities-wrapper {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .activity-box {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            width: 400px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            animation: zoomIn 0.8s ease-out both;
+        }
+
+        .activity-box:nth-child(1) { animation-delay: 0.2s; }
+        .activity-box:nth-child(2) { animation-delay: 0.5s; }
+
+        .activity-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .activity-avatar {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .activity-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideUp 0.5s ease-out both;
+            transition: transform 0.3s;
+        }
+
+        .activity-item:hover {
+            transform: scale(1.05);
+        }
+
+        .activity-item:nth-child(2) { animation-delay: 0.3s; }
+        .activity-item:nth-child(3) { animation-delay: 0.5s; }
+        .activity-item:nth-child(4) { animation-delay: 0.7s; }
+
+        @keyframes zoomIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Breathing Animation */
+        .breathing-demo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .breath-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Slide 10 - Etika */
+        .slide-ethics {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #1e293b;
+        }
+
+        .ethics-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .ethics-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 50px;
+            width: 80%;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            animation: swingIn 0.8s ease-out both;
+            transition: all 0.3s;
+        }
+
+        .ethics-card:nth-child(1) { animation-delay: 0.2s; }
+        .ethics-card:nth-child(2) { animation-delay: 0.4s; }
+        .ethics-card:nth-child(3) { animation-delay: 0.6s; }
+        .ethics-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .ethics-card:hover {
+            transform: translateX(20px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .ethics-icon {
+            font-size: 3rem;
+            animation: shieldPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes shieldPulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.1); filter: brightness(1.2); }
+        }
+
+        @keyframes swingIn {
+            from { transform: rotateX(-90deg); opacity: 0; }
+            to { transform: rotateX(0); opacity: 1; }
+        }
+
+        /* Slide 11 - Rujukan */
+        .slide-referral {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #1e293b;
+        }
+
+        .referral-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .when-refer, .where-refer {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .when-refer { animation-delay: 0.2s; border-top: 5px solid var(--danger); }
+        .where-refer { animation-delay: 0.5s; border-top: 5px solid var(--success); }
+
+        .warning-sign {
+            background: #fee;
+            border-left: 4px solid var(--danger);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .referral-destination {
+            background: #efe;
+            border-left: 4px solid var(--success);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeInRight 0.5s ease-out both;
+        }
+
+        .referral-destination:nth-child(2) { animation-delay: 0.3s; }
+        .referral-destination:nth-child(3) { animation-delay: 0.5s; }
+        .referral-destination:nth-child(4) { animation-delay: 0.7s; }
+
+        .alert-icon {
+            font-size: 1.5rem;
+            animation: flash 1s infinite;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Slide 12 - Simulasi */
+        .slide-simulation {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .simulation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .simulation-card {
+            background: rgba(255,255,255,0.95);
+            color: #1e293b;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            animation: flipInY 0.8s ease-out both;
+            transition: transform 0.3s;
+        }
+
+        .simulation-card:nth-child(1) { animation-delay: 0.2s; }
+        .simulation-card:nth-child(2) { animation-delay: 0.5s; }
+        .simulation-card:nth-child(3) { animation-delay: 0.8s; }
+
+        .simulation-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+        }
+
+        .simulation-avatar {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: characterBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes characterBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes flipInY {
+            from { transform: perspective(400px) rotateY(90deg); opacity: 0; }
+            to { transform: perspective(400px) rotateY(0); opacity: 1; }
+        }
+
+        .practice-points {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .practice-item {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-radius: 50px;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .practice-item:nth-child(1) { animation-delay: 1s; }
+        .practice-item:nth-child(2) { animation-delay: 1.2s; }
+        .practice-item:nth-child(3) { animation-delay: 1.4s; }
+
+        /* Slide 13 - Output */
+        .slide-output {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .output-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .output-item {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px 60px;
+            width: 80%;
+            max-width: 800px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            animation: slideInRight 0.6s ease-out both;
+            transition: all 0.3s;
+        }
+
+        .output-item:nth-child(1) { animation-delay: 0.2s; }
+        .output-item:nth-child(2) { animation-delay: 0.4s; }
+        .output-item:nth-child(3) { animation-delay: 0.6s; }
+        .output-item:nth-child(4) { animation-delay: 0.8s; }
+
+        .output-item:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.02);
+        }
+
+        .output-icon {
+            font-size: 3rem;
+            animation: achievementPop 2s ease-in-out infinite;
+        }
+
+        @keyframes achievementPop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        /* Slide 14 - Closing */
+        .slide-closing {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .closing-content h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .closing-message {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .closing-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .big-heart {
+            font-size: 8rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--dark);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: var(--dark);
+            z-index: 1000;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: rgba(255,255,255,0.9);
+            transition: width 0.3s;
+            z-index: 1001;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInRight {
+            from { transform: translateX(30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide { padding: 20px; }
+            .cover-content h1 { font-size: 2rem; }
+            .goals-grid { grid-template-columns: 1fr; }
+            .content-wrapper { grid-template-columns: 1fr; }
+            .pfa-container { flex-direction: column; align-items: center; }
+            .trauma-grid { grid-template-columns: 1fr; }
+            .healing-container { grid-template-columns: 1fr; }
+            .referral-content { grid-template-columns: 1fr; }
+            .simulation-grid { grid-template-columns: 1fr; }
+            .children-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">1 / 14</div>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Cover -->
+        <div class="slide slide-cover active" data-slide="1">
+            <div class="floating-hearts" id="heartsContainer"></div>
+            <div class="cover-content">
+                <div class="cover-icon">🤝</div>
+                <h1>PELATIHAN KADER<br>DUKUNGAN PSIKOSOSIAL</h1>
+                <p class="subtitle">Psychological First Aid (PFA) & Trauma Healing</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Tujuan -->
+        <div class="slide slide-goals" data-slide="2">
+            <div class="slide-header">
+                <h2>🎯 TUJUAN PELATIHAN</h2>
+                <p>Peserta mampu:</p>
+            </div>
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <div class="goal-icon">🧠</div>
+                    <h3>Memahami Dasar Dukungan Psikososial</h3>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-icon">🚑</div>
+                    <h3>Memberikan Psychological First Aid (PFA)</h3>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-icon">🔍</div>
+                    <h3>Mengidentifikasi Tanda Trauma</h3>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-icon">💚</div>
+                    <h3>Melakukan Trauma Healing di Masyarakat</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Modul 1 - Pengantar -->
+        <div class="slide slide-module1" data-slide="3">
+            <div class="slide-header">
+                <h2>🧩 MODUL 1: PENGANTAR DUKUNGAN PSIKOSOSIAL</h2>
+            </div>
+            <div class="content-wrapper">
+                <div class="info-card">
+                    <h3>📌 Pengertian</h3>
+                    <p style="font-size: 1.1rem; margin: 15px 0;"><strong>Bantuan untuk menjaga kesejahteraan mental & sosial korban bencana</strong></p>
+                    <h4 style="margin-top: 20px;">Dampak Bencana:</h4>
+                    <ul style="list-style: none; margin-top: 10px;">
+                        <li>😰 Cemas</li>
+                        <li>😨 Takut</li>
+                        <li>😢 Sedih berlebihan</li>
+                        <li>🚪 Menarik diri</li>
+                    </ul>
+                </div>
+                <div class="vulnerable-groups">
+                    <h3 style="text-align: center; margin-bottom: 20px;">📌 Kelompok Rentan</h3>
+                    <div class="group-item">
+                        <span class="group-icon">👶</span>
+                        <span><strong>Anak-anak</strong></span>
+                    </div>
+                    <div class="group-item">
+                        <span class="group-icon">👴</span>
+                        <span><strong>Lansia</strong></span>
+                    </div>
+                    <div class="group-item">
+                        <span class="group-icon">🤰</span>
+                        <span><strong>Ibu Hamil</strong></span>
+                    </div>
+                    <div class="group-item">
+                        <span class="group-icon">💔</span>
+                        <span><strong>Penyintas Trauma Berat</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: PFA -->
+        <div class="slide slide-pfa" data-slide="4">
+            <div class="slide-header">
+                <h2>🧠 MODUL 2: PSYCHOLOGICAL FIRST AID (PFA)</h2>
+                <p>3 Langkah Utama</p>
+            </div>
+            <div class="pfa-container">
+                <div class="pfa-step">
+                    <div class="step-icon">👁️</div>
+                    <div class="step-number">1</div>
+                    <h3>LOOK (Lihat)</h3>
+                    <p>• Identifikasi siapa yang butuh bantuan<br>• Perhatikan tanda stres</p>
+                </div>
+                <div class="pfa-step">
+                    <div class="step-icon">👂</div>
+                    <div class="step-number">2</div>
+                    <h3>LISTEN (Dengar)</h3>
+                    <p>• Dengarkan tanpa menghakimi<br>• Jangan memaksa korban bercerita</p>
+                </div>
+                <div class="pfa-step">
+                    <div class="step-icon">🔗</div>
+                    <div class="step-number">3</div>
+                    <h3>LINK (Hubungkan)</h3>
+                    <p>• Hubungkan ke bantuan<br>• Keluarga, layanan, profesional</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Do's and Don'ts -->
+        <div class="slide slide-dosdonts" data-slide="5">
+            <div class="slide-header">
+                <h2>📋 YANG HARUS & TIDAK BOLEH DILAKUKAN</h2>
+            </div>
+            <div class="dos-donts-container">
+                <div class="dos-box">
+                    <h3 style="color: var(--success); margin-bottom: 20px;">✅ YANG HARUS</h3>
+                    <div class="check-item" style="--i: 1">
+                        <span class="check-icon">✓</span>
+                        <span>Tenang dan empati</span>
+                    </div>
+                    <div class="check-item" style="--i: 2">
+                        <span class="check-icon">✓</span>
+                        <span>Gunakan bahasa sederhana</span>
+                    </div>
+                    <div class="check-item" style="--i: 3">
+                        <span class="check-icon">✓</span>
+                        <span>Hormati privasi</span>
+                    </div>
+                </div>
+                <div class="donts-box">
+                    <h3 style="color: var(--danger); margin-bottom: 20px;">❌ YANG TIDAK BOLEH</h3>
+                    <div class="cross-item" style="--i: 1">
+                        <span class="cross-icon">✗</span>
+                        <span>Memaksa cerita</span>
+                    </div>
+                    <div class="cross-item" style="--i: 2">
+                        <span class="cross-icon">✗</span>
+                        <span>Memberi janji palsu</span>
+                    </div>
+                    <div class="cross-item" style="--i: 3">
+                        <span class="cross-icon">✗</span>
+                        <span>Menghakimi korban</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Trauma Signs -->
+        <div class="slide slide-trauma" data-slide="6">
+            <div class="slide-header">
+                <h2>⚠️ MODUL 3: MENGENALI TRAUMA</h2>
+                <p>Gejala Trauma pada Dewasa</p>
+            </div>
+            <div class="trauma-grid">
+                <div class="trauma-card">
+                    <div class="trauma-icon">😴</div>
+                    <h3>Sulit Tidur</h3>
+                    <p>Insomnia atau mimpi buruk</p>
+                </div>
+                <div class="trauma-card">
+                    <div class="trauma-icon">😡</div>
+                    <h3>Mudah Marah</h3>
+                    <p>Irritabilitas tinggi</p>
+                </div>
+                <div class="trauma-card">
+                    <div class="trauma-icon">😭</div>
+                    <h3>Menangis Tanpa Sebab</h3>
+                    <p>Emosi labil</p>
+                </div>
+                <div class="trauma-card">
+                    <div class="trauma-icon">🏃</div>
+                    <h3>Menghindari Tempat</h3>
+                    <p>Evitasi lokasi kejadian</p>
+                </div>
+                <div class="trauma-card">
+                    <div class="trauma-icon">🎬</div>
+                    <h3>Flashback</h3>
+                    <p>Teringat kejadian berulang</p>
+                </div>
+                <div class="trauma-card">
+                    <div class="trauma-icon">🔄</div>
+                    <h3>Memikirkan Terus</h3>
+                    <p>Ruminasi berlebihan</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Trauma pada Anak -->
+        <div class="slide slide-children" data-slide="7">
+            <div class="slide-header">
+                <h2>👶 TRAUMA PADA ANAK-ANAK</h2>
+                <p>Tanda-tanda yang Perlu Diwaspadai</p>
+            </div>
+            <div class="children-content">
+                <div class="child-illustration">🧸</div>
+                <div class="symptoms-list">
+                    <div class="symptom-item">
+                        <span class="symptom-icon">😢</span>
+                        <span><strong>Rewel & Menangis Terus</strong></span>
+                    </div>
+                    <div class="symptom-item">
+                        <span class="symptom-icon">👋</span>
+                        <span><strong>Takut Ditinggal</strong> (Separation anxiety)</span>
+                    </div>
+                    <div class="symptom-item">
+                        <span class="symptom-icon">🍼</span>
+                        <span><strong>Regresi</strong> - Kembali seperti anak kecil</span>
+                    </div>
+                    <div class="symptom-item">
+                        <span class="symptom-icon">🤐</span>
+                        <span><strong>Bisu atau Pendiam</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Trauma Healing -->
+        <div class="slide slide-healing" data-slide="8">
+            <div class="slide-header">
+                <h2>🌿 MODUL 4: TEKNIK TRAUMA HEALING</h2>
+            </div>
+            <div class="healing-container">
+                <div class="healing-section adults">
+                    <h3 class="healing-title"><span>🧘</span> Untuk Dewasa</h3>
+                    <ul class="healing-list">
+                        <li><span class="healing-icon">🫁</span> Relaksasi napas dalam</li>
+                        <li><span class="healing-icon">💬</span> Curhat terarah (sharing)</li>
+                        <li><span class="healing-icon">👥</span> Dukungan kelompok</li>
+                        <li><span class="healing-icon">🚶</span> Aktivitas ringan (jalan, ibadah)</li>
+                    </ul>
+                </div>
+                <div class="healing-section children">
+                    <h3 class="healing-title"><span>🎨</span> Untuk Anak-anak (Lebih Penting!)</h3>
+                    <ul class="healing-list">
+                        <li><span class="healing-icon">🎮</span> Bermain (play therapy)</li>
+                        <li><span class="healing-icon">🖍️</span> Menggambar & mewarnai</li>
+                        <li><span class="healing-icon">🎵</span> Bernyanyi bersama</li>
+                        <li><span class="healing-icon">📖</span> Storytelling (dongeng)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Aktivitas -->
+        <div class="slide slide-activities" data-slide="9">
+            <div class="slide-header">
+                <h2>🎨 CONTOH AKTIVITAS TRAUMA HEALING</h2>
+            </div>
+            <div class="activities-wrapper">
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <div class="activity-avatar">🧒</div>
+                        <h3>Anak-anak</h3>
+                    </div>
+                    <div class="activity-item">
+                        <span>🏠</span>
+                        <span>Menggambar "Rumah Impian"</span>
+                    </div>
+                    <div class="activity-item">
+                        <span>🎲</span>
+                        <span>Permainan kelompok (ice breaking)</span>
+                    </div>
+                    <div class="activity-item">
+                        <span>👏</span>
+                        <span>Tepuk semangat</span>
+                    </div>
+                </div>
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <div class="activity-avatar">👩</div>
+                        <h3>Dewasa</h3>
+                    </div>
+                    <div class="activity-item">
+                        <span>🗣️</span>
+                        <span>Diskusi kelompok kecil</span>
+                    </div>
+                    <div class="activity-item">
+                        <span>🫁</span>
+                        <span>Latihan napas 4-4-4</span>
+                    </div>
+                    <div class="breathing-demo">
+                        <div class="breath-circle">4-4-4</div>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Tarik-Tahan-Hembus</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Etika -->
+        <div class="slide slide-ethics" data-slide="10">
+            <div class="slide-header">
+                <h2>🗂️ MODUL 5: ETIKA KADER</h2>
+            </div>
+            <div class="ethics-container">
+                <div class="ethics-card">
+                    <span class="ethics-icon">🔒</span>
+                    <div>
+                        <h3>Jaga Kerahasiaan</h3>
+                        <p>Tidak menyebarkan cerita korban</p>
+                    </div>
+                </div>
+                <div class="ethics-card">
+                    <span class="ethics-icon">🚫</span>
+                    <div>
+                        <h3>Batasi Peran</h3>
+                        <p>Tidak menggantikan tenaga profesional</p>
+                    </div>
+                </div>
+                <div class="ethics-card">
+                    <span class="ethics-icon">🏥</span>
+                    <div>
+                        <h3>Rujuk Jika Perlu</h3>
+                        <p>Kondisi berat harus dirujuk ke ahli</p>
+                    </div>
+                </div>
+                <div class="ethics-card">
+                    <span class="ethics-icon">💝</span>
+                    <div>
+                        <h3>Respect & Empati</h3>
+                        <p>Hormati perasaan dan privasi korban</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Rujukan -->
+        <div class="slide slide-referral" data-slide="11">
+            <div class="slide-header">
+                <h2>🚨 MODUL 6: RUJUKAN</h2>
+            </div>
+            <div class="referral-content">
+                <div class="when-refer">
+                    <h3>⚠️ Kapan Harus Dirujuk?</h3>
+                    <div class="warning-sign">
+                        <span class="alert-icon">🆘</span>
+                        <span><strong>Korban ingin bunuh diri</strong></span>
+                    </div>
+                    <div class="warning-sign">
+                        <span class="alert-icon">⏰</span>
+                        <span><strong>Trauma berat berkepanjangan</strong></span>
+                    </div>
+                    <div class="warning-sign">
+                        <span class="alert-icon">🚫</span>
+                        <span><strong>Tidak bisa berfungsi sehari-hari</strong></span>
+                    </div>
+                </div>
+                <div class="where-refer">
+                    <h3>🏥 Kemana Dirujuk?</h3>
+                    <div class="referral-destination">
+                        <span style="font-size: 2rem;">🏥</span>
+                        <span><strong>Puskesmas</strong> - Layanan kesehatan primer</span>
+                    </div>
+                    <div class="referral-destination">
+                        <span style="font-size: 2rem;">🧠</span>
+                        <span><strong>Psikolog/Psikiater</strong> - Ahli kesehatan mental</span>
+                    </div>
+                    <div class="referral-destination">
+                        <span style="font-size: 2rem;">🏛️</span>
+                        <span><strong>Layanan Sosial</strong> - Dinas terkait</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Simulasi -->
+        <div class="slide slide-simulation" data-slide="12">
+            <div class="slide-header">
+                <h2>🧪 PRAKTEK (SIMULASI)</h2>
+                <p>Skenario Latihan</p>
+            </div>
+            <div class="simulation-grid">
+                <div class="simulation-card">
+                    <div class="simulation-avatar">😭</div>
+                    <h3>Skenario 1</h3>
+                    <p>Korban menangis kehilangan rumah akibat bencana</p>
+                </div>
+                <div class="simulation-card">
+                    <div class="simulation-avatar">😨</div>
+                    <h3>Skenario 2</h3>
+                    <p>Anak ketakutan dan trauma setelah bencana</p>
+                </div>
+                <div class="simulation-card">
+                    <div class="simulation-avatar">😞</div>
+                    <h3>Skenario 3</h3>
+                    <p>Lansia merasa putus asa dan kehilangan arah</p>
+                </div>
+            </div>
+            <div class="practice-points">
+                <div class="practice-item">👋 Cara Menyapa</div>
+                <div class="practice-item">👂 Cara Mendengar</div>
+                <div class="practice-item">💚 Cara Memberi Dukungan</div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Output -->
+        <div class="slide slide-output" data-slide="13">
+            <div class="slide-header">
+                <h2>📦 OUTPUT PELATIHAN</h2>
+            </div>
+            <div class="output-container">
+                <div class="output-item">
+                    <span class="output-icon">📚</span>
+                    <div>
+                        <h3>Kader Memahami PFA</h3>
+                        <p>Mampu menerapkan Look-Listen-Link</p>
+                    </div>
+                </div>
+                <div class="output-item">
+                    <span class="output-icon">💪</span>
+                    <div>
+                        <h3>Kader Mampu Trauma Healing</h3>
+                        <p>Melakukan intervensi sederhana</p>
+                    </div>
+                </div>
+                <div class="output-item">
+                    <span class="output-icon">📋</span>
+                    <div>
+                        <h3>Daftar Kader Terlatih</h3>
+                        <p>Database tenaga siap bantu</p>
+                    </div>
+                </div>
+                <div class="output-item">
+                    <span class="output-icon">📖</span>
+                    <div>
+                        <h3>Modul & Materi Pelatihan</h3>
+                        <p>Dokumen lengkap untuk referensi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Closing -->
+        <div class="slide slide-closing" data-slide="14">
+            <div class="closing-hearts" id="closingHearts"></div>
+            <div class="closing-content">
+                <div class="big-heart">💚</div>
+                <h2>Terima Kasih</h2>
+                <p class="closing-message">
+                    "Setiap tangan yang terulur adalah harapan baru"<br>
+                    <strong>Siap menjadi kader dukungan psikososial!</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">
+            <span>◀</span> Sebelumnya
+        </button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+            Selanjutnya <span>▶</span>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 14;
+
+        function updateSlide() {
+            // Update slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active', 'prev');
+                const slideNum = parseInt(slide.dataset.slide);
+                
+                if (slideNum === currentSlide) {
+                    slide.classList.add('active');
+                } else if (slideNum < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            // Update counter
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+            
+            // Update progress bar
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+
+            // Update buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+
+            // Trigger animations for current slide
+            triggerAnimations();
+        }
+
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide >= 1 && newSlide <= totalSlides) {
+                currentSlide = newSlide;
+                updateSlide();
+            }
+        }
+
+        function triggerAnimations() {
+            // Re-trigger animations by removing and adding classes
+            const activeSlide = document.querySelector('.slide.active');
+            if (activeSlide) {
+                const animatedElements = activeSlide.querySelectorAll('[class*="animation"], .goal-card, .pfa-step, .trauma-card, .symptom-item, .healing-list li, .activity-item, .ethics-card, .simulation-card, .output-item');
+                animatedElements.forEach(el => {
+                    el.style.animation = 'none';
+                    el.offsetHeight; // Trigger reflow
+                    el.style.animation = '';
+                });
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        // Create floating hearts for cover and closing slides
+        function createHearts(containerId, count) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const hearts = ['💚', '💙', '💛', '🧡', '💜'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Initialize
+        createHearts('heartsContainer', 15);
+        createHearts('closingHearts', 20);
+        updateSlide();
+
+        // Touch support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    changeSlide(1); // Swipe left - next
+                } else {
+                    changeSlide(-1); // Swipe right - prev
+                }
+            }
+        }
+    </script>
+</body>
+</html>
